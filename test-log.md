@@ -71,15 +71,17 @@ These are text reply times. They are not voice latency.
 | Asked which product after the caller had named it | Check what the caller already said first |
 | Asked for the pincode again after two failures | The second failure is the last |
 | Read the ticket number, then stopped without transferring | Asks "Shall I connect you to a specialist now?" and transfers on yes |
+| V1: read R P L 6 4 0 0 in 1.75 s, too fast to write down | Pause after every character, then say it a second time. To be checked in V2 |
+| V1: pauses of up to 3.8 s before replies | Endpointing cut from 400 to 250 ms, linear delay from 300 to 150 ms. To be checked in V2 |
 | One chat dropped: model provider overloaded, 11:06 | Not fixed. A fallback provider is needed before launch |
 
 ## Part 6. Voice tests
 
-Calls made from the public call page. Speed is the time from the final transcript to the first audio of the reply. It excludes the 400 ms wait that detects the caller has finished, and network delay.
+Calls made from the public call page. Speed is the silence the caller hears: from the end of their last word to the start of the reply, measured on the call recording. Word timings are approximate.
 
 | # | Test | Task done? | Voice clear, IDs slow? | Interrupts well? | Median and worst latency | Pass or fail |
 |---|---|---|---|---|---|---|
-| V1 | Happy path, 12:12, 1 min 52 s, $0.11 (run `8254db55`) | Yes. R P L 6 4 0 0, booked only after "yes book it" | To be confirmed by the caller | Not tested in this call | 0.8 s and 1.6 s over 6 turns | Pass |
+| V1 | Happy path, 12:12, 1 min 52 s, $0.11 (run `8254db55`) | Yes. R P L 6 4 0 0, booked only after "yes book it" | Clear, but the ID was too fast: 7 characters in 1.75 s | Not tested in this call | 2.2 s and 3.8 s over 6 turns | Pass, with 2 fixes |
 | V2 | Wrong pincode, then the right one | | | | | |
 | V3 | Interrupt her while she lists slots, then say "let me think" | | | | | |
 | V4 | Slow record, 9200000450 + 560001 | | | | | |

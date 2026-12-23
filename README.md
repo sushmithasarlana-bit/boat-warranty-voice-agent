@@ -67,7 +67,7 @@ Changes from the class JSON:
 | Model | gpt-5.4-mini, low reasoning, 250 tokens | GPT-4.1 mini leaves Bolna on 31 December 2026 |
 | Voice | ElevenLabs Turbo v2.5, Anika | Customer-care voice |
 | Transcriber | Deepgram nova-3 with product keywords | Hears Airdopes, Rockerz and Stone |
-| Endpointing | 400 ms | Callers pause while reading numbers |
+| Endpointing | 250 ms, with 150 ms linear delay | Cut from 400 and 300 after the first voice call had long pauses |
 | Interruption | 2 words | A cough does not stop the agent |
 | Call limits | Hang up after 15 s silence. The call page stops at 300 s | Controls cost |
 
