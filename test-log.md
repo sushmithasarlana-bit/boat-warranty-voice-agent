@@ -75,11 +75,11 @@ These are text reply times. They are not voice latency.
 
 ## Part 6. Voice tests
 
-Not run yet. Fill this in after each Web Call or phone call.
+Calls made from the public call page. Speed is the time from the final transcript to the first audio of the reply. It excludes the 400 ms wait that detects the caller has finished, and network delay.
 
 | # | Test | Task done? | Voice clear, IDs slow? | Interrupts well? | Median and worst latency | Pass or fail |
 |---|---|---|---|---|---|---|
-| V1 | Happy path | | | | | |
+| V1 | Happy path, 12:12, 1 min 52 s, $0.11 (run `8254db55`) | Yes. R P L 6 4 0 0, booked only after "yes book it" | To be confirmed by the caller | Not tested in this call | 0.8 s and 1.6 s over 6 turns | Pass |
 | V2 | Wrong pincode, then the right one | | | | | |
 | V3 | Interrupt her while she lists slots, then say "let me think" | | | | | |
 | V4 | Slow record, 9200000450 + 560001 | | | | | |
