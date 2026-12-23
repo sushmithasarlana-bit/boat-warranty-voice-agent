@@ -74,11 +74,11 @@ These are text reply times. They are not voice latency.
 | V1: read R P L 6 4 0 0 in 1.75 s, too fast to write down | Pause after every character, then say it a second time. V2: about 4.9 s, and repeated |
 | V1: pauses of up to 3.8 s before replies | Endpointing cut from 400 to 250 ms, linear delay from 300 to 150 ms. V2 was still slow, in a noisy room |
 | V2: pauses of up to about 6.9 s. The transcript was final up to about 4 s after the caller stopped | Noise cancellation switched on at 85%. V4 still had pauses of up to about 5.0 s, and the transcript came up to about 3 s late. Not fixed. See the next row |
-| V5: ignored a second faulty product on the same call | Prompt now says to finish both problems before a transfer or goodbye. Chat retest at about 13:32: she checked the Airdopes and booked them, but did not read a ticket for the speaker. Known limit: two requests in one sentence |
+| V5: ignored a second faulty product on the same call | Prompt now says to finish both problems before a transfer or goodbye. Chat retest between 13:22 and 13:28: she checked the Airdopes and booked them, but did not read a ticket for the speaker. Known limit: two requests in one sentence |
 | V5: Transfer Call was called after a yes, but failed with "unsupported transfer provider freeswitch", and she went quiet | Bolna web calls cannot transfer. A phone number is needed. The transfer message now tells the caller to expect the callback if the line does not connect |
 | Tried Deepgram Flux for faster replies. All 4 calls (13:12 to 13:14) dropped at 13 s with "Speech recognition service (deepgram) connection error" | Went back to nova-3. Next step: ask Bolna about the Flux error, and add a backup transcriber |
-| V2b: asked twice more for a number given as "double zero triple zero" | Prompt now expands double and triple silently. It worked in V4 but failed again in a chat at about 13:27. She now lets the tool check the number instead of counting digits. The next 4 chats all passed |
-| V2: answered "let me think" with "you can call back when you are ready" | Now says "Take your time" and waits. Passed in chat at about 13:32 |
+| V2b: asked twice more for a number given as "double zero triple zero" | Prompt now expands double and triple silently. It worked in V4 but failed again in a chat after 13:22. She now lets the tool check the number instead of counting digits. The next 4 chats all passed |
+| V2: answered "let me think" with "you can call back when you are ready" | Now says "Take your time" and waits. Passed in chat before 13:28 |
 | V2: checked a third pincode. She had started to offer a ticket after the second failure, then the caller corrected the pincode | Not fixed. Known limit: nothing was shared before the match |
 | One chat dropped: model provider overloaded, 11:06 | Not fixed. A fallback provider is needed before launch |
 
