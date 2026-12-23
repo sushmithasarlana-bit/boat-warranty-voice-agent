@@ -9,8 +9,19 @@ Mock API and mock data. Not affiliated with or endorsed by boAt.
 A customer calls about a faulty product. Tara verifies them, checks the warranty and books a free replacement pickup. Every call should end with a replacement number and pickup slot, or a ticket number and callback time.
 
 - Platform: Bolna
-- Call Tara: https://sushmithasarlana-bit.github.io/boat-warranty-voice-agent/
 - Agent ID: `23ea9935-a844-4c88-8aea-99851b8e6a43`
+
+## Submission links
+
+| Item | Link |
+|---|---|
+| Call Tara | https://sushmithasarlana-bit.github.io/boat-warranty-voice-agent/ |
+| Pitch deck | https://claude.ai/artifact/WyjTjyXuLTUHUKWn1Yt2JL |
+| One-pager | https://claude.ai/artifact/CY6psF8VK1mTkSgt2E8oLM |
+| 1-minute recording of a real voice call | https://drive.google.com/file/d/1PfhOBRPIHktzK_m-omKzTodyHde5LvqF/view |
+| Test log | [test-log.md](test-log.md) |
+| Agent prompt | [agent-prompt.md](agent-prompt.md) |
+| Tool definitions | [tools](tools) |
 
 ## Files
 
