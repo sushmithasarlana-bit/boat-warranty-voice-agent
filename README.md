@@ -77,7 +77,7 @@ Changes from the class JSON:
 - The sandbox date is fixed at 23 December 2026, so the prompt fixes it too.
 - One early test chat ended when the model provider was overloaded. There is no fallback provider yet.
 - Phone plus pincode is weak proof of identity. A real launch should add an OTP for high-value orders.
-- Voice replies are slow: medians of 2.2 to 2.9 s and a worst pause of about 6.9 s over three measured calls. The transcriber is often late to finish the caller's sentence. Next step is to test another transcriber. Details in `test-log.md`.
+- Voice replies are slow: medians of 2.2 to 2.9 s and a worst pause of about 6.9 s over three measured calls. The transcriber is often late to finish the caller's sentence. We tried Deepgram Flux, but it could not connect and dropped 4 calls, so we went back to nova-3. There is no backup transcriber yet. Details in `test-log.md`.
 - If a caller corrects the pincode straight after a second failure, she may check a third one. She shares nothing until it matches.
 - The sandbox does not save bookings, so a repeat call will not show an earlier test booking.
 
