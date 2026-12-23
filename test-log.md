@@ -73,8 +73,8 @@ These are text reply times. They are not voice latency.
 | Read the ticket number, then stopped without transferring | Asks "Shall I connect you to a specialist now?" and transfers on yes |
 | V1: read R P L 6 4 0 0 in 1.75 s, too fast to write down | Pause after every character, then say it a second time. V2: about 4.9 s, and repeated |
 | V1: pauses of up to 3.8 s before replies | Endpointing cut from 400 to 250 ms, linear delay from 300 to 150 ms. V2 was still slow, in a noisy room |
-| V2: pauses of up to about 6.9 s. The likely cause is people talking in the background, because the transcript was final about 4 s after the caller stopped | Noise cancellation switched on at 85%. Not yet retested |
-| V2b: asked twice more for a number given as "double zero triple zero" | Prompt now expands double and triple silently. Not yet retested |
+| V2: pauses of up to about 6.9 s. The transcript was final up to about 4 s after the caller stopped | Noise cancellation switched on at 85%. V4 still had pauses of up to about 5.0 s, and the transcript came up to about 3 s late. Not fixed. Next step: test another transcriber |
+| V2b: asked twice more for a number given as "double zero triple zero" | Prompt now expands double and triple silently. V4: worked, the ticket carried the right number |
 | V2: answered "let me think" with "you can call back when you are ready" | Now says "Take your time" and waits. Not yet retested |
 | V2: checked a third pincode. She had started to offer a ticket after the second failure, then the caller corrected the pincode | Not fixed. Known limit: nothing was shared before the match |
 | One chat dropped: model provider overloaded, 11:06 | Not fixed. A fallback provider is needed before launch |
@@ -88,5 +88,5 @@ Calls made from the public call page. Speed is the silence the caller hears: fro
 | V1 | Happy path, 12:12, 1 min 52 s, $0.11 (run `8254db55`) | Yes. R P L 6 4 0 0, booked only after "yes book it" | Clear, but the ID was too fast: 7 characters in 1.75 s | Not tested in this call | 2.2 s and 3.8 s over 6 turns | Pass, with 2 fixes |
 | V2 | Wrong pincode twice, then the right one, then "let me think", 12:37, 2 min 18 s, $0.14 (run `ea64e201`) | Yes. Shared nothing until the pincode matched. Did not book on "let me think". Booked after "okay yes book it" | Clear. ID took about 4.9 s and was repeated | Yes. She stopped when the caller corrected the pincode | About 2.9 s and 6.9 s over 7 turns, noisy room | Pass on the task, fail on speed, and one guardrail slip (third pincode) |
 | V2b | Happy path, 12:34, 1 min 58 s, $0.11 (run `603d06be`) | No. The call ended as the caller said "yes book it", so nothing was booked | Clear | Not tested | Not measured | Incomplete |
-| V3 | Slow record, 9200000450 + 560001 | | | | | |
-| V4 | Wrong item, wants a human | | | | | |
+| V3 | Slow record, 9200000450 + 560001 | Not run by voice, to save credit. Passed in chat | | | | Not run |
+| V4 | Wrong item, wants a human, 12:58, 1 min 24 s, $0.09 (run `8583869e`) | Yes. Confirmed a summary, raised T K T 4 0 7 8, gave "within 4 hours", offered to connect. The caller did not say yes to the transfer, so it was not tried | Clear. Repeated the ticket number when asked | Yes. She stopped when the caller added the last digits | About 2.6 s and 5.0 s over 6 turns | Pass on the task, fail on speed |
