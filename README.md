@@ -77,11 +77,12 @@ Changes from the class JSON:
 - The sandbox date is fixed at 23 December 2026, so the prompt fixes it too.
 - One early test chat ended when the model provider was overloaded. There is no fallback provider yet.
 - Phone plus pincode is weak proof of identity. A real launch should add an OTP for high-value orders.
-- Voice replies are slow: medians of 2.2 to 2.9 s and a worst pause of about 6.9 s over three measured calls. The transcriber is often late to finish the caller's sentence. We tried Deepgram Flux, but it could not connect and dropped 4 calls, so we went back to nova-3. There is no backup transcriber yet. Details in `test-log.md`.
+- Voice replies are slow: medians of 2.2 to 2.9 s and a worst pause of about 6.9 s over four measured calls. The transcriber is often late to finish the caller's sentence. We tried Deepgram Flux, but it could not connect and dropped 4 calls, so we went back to nova-3. There is no backup transcriber yet. Details in `test-log.md`.
 - If a caller corrects the pincode straight after a second failure, she may check a third one. She shares nothing until it matches.
+- If a caller asks for a ticket and names a second faulty product in one sentence, she may handle the product and skip the ticket.
 - The sandbox does not save bookings, so a repeat call will not show an earlier test booking.
 
-- Transfer Call is set up and gets called, but Bolna blocks transfers in text chat. The ring to a human has not been proved on a phone line.
+- Transfer Call is set up and gets called, but it fails on web calls ("unsupported transfer provider freeswitch") and is blocked in text chat. It needs a phone number, so the ring to a human is not proved. The caller is told to expect a callback instead.
 - The key in `index.html` is a Bolna public widget key. It is meant for web pages, works only from this site and has call limits.
 
 ## AI use
