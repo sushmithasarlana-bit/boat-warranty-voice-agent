@@ -17,7 +17,7 @@ A customer calls about a faulty product. Tara verifies them, checks the warranty
 |---|---|
 | Call Tara | https://sushmithasarlana-bit.github.io/boat-warranty-voice-agent/ |
 | Pitch deck | https://claude.ai/artifact/WyjTjyXuLTUHUKWn1Yt2JL |
-| One-pager | https://claude.ai/artifact/CY6psF8VK1mTkSgt2E8oLM |
+| One-pager (A4 PDF) | [Tara_one_pager_A4.pdf](Tara_one_pager_A4.pdf) |
 | 1-minute recording of a real voice call | https://drive.google.com/file/d/1PfhOBRPIHktzK_m-omKzTodyHde5LvqF/view |
 | Test log | [test-log.md](test-log.md) |
 | Agent prompt | [agent-prompt.md](agent-prompt.md) |
