@@ -68,6 +68,7 @@ Changes from the class JSON:
 | Voice | ElevenLabs Turbo v2.5, Anika | Customer-care voice |
 | Transcriber | Deepgram nova-3 with product keywords | Hears Airdopes, Rockerz and Stone |
 | Endpointing | 250 ms, with 150 ms linear delay | Cut from 400 and 300 after the first voice call had long pauses |
+| Noise cancellation | On, 85% | Added after background talk slowed the second voice call. Not yet retested |
 | Interruption | 2 words | A cough does not stop the agent |
 | Call limits | Hang up after 15 s silence. The call page stops at 300 s | Controls cost |
 
@@ -76,6 +77,8 @@ Changes from the class JSON:
 - The sandbox date is fixed at 23 December 2026, so the prompt fixes it too.
 - One early test chat ended when the model provider was overloaded. There is no fallback provider yet.
 - Phone plus pincode is weak proof of identity. A real launch should add an OTP for high-value orders.
+- Voice replies are slow in a noisy room: about 2.9 s median and 6.9 s worst on the second logged call. Details in `test-log.md`.
+- If a caller corrects the pincode straight after a second failure, she may check a third one. She shares nothing until it matches.
 - The sandbox does not save bookings, so a repeat call will not show an earlier test booking.
 
 - Transfer Call is set up and gets called, but Bolna blocks transfers in text chat. The ring to a human has not been proved on a phone line.
